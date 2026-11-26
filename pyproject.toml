@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "judge-the-judge"
+version = "0.1.0"
+description = "Test your LLM judge for position bias, length bias, flip-flopping and drift before you trust its scores."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Wilson Wu" }]
+dependencies = []
+
+[project.scripts]
+judge-the-judge = "judge_the_judge.cli:main"
+
+[tool.setuptools]
+packages = ["judge_the_judge"]

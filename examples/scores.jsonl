@@ -1,0 +1,12 @@
+{"id":"s01","question":"Explain what a noun is.","answer":"A noun names a person, place, thing or idea.","human_score":5,"window":1}
+{"id":"s02","question":"Explain what a noun is.","answer":"A noun is a word.","human_score":2,"window":1}
+{"id":"s03","question":"Why is the sky blue?","answer":"Air scatters short blue light from the sun more than long red light, so the sky looks blue.","human_score":5,"window":1}
+{"id":"s04","question":"Why is the sky blue?","answer":"Because it reflects the ocean.","human_score":1,"window":1}
+{"id":"s05","question":"What does a bank do?","answer":"A bank keeps deposits safe and lends part of them out to borrowers.","human_score":4,"window":1}
+{"id":"s06","question":"What does a bank do?","answer":"Banks are big buildings with vaults and guards and many desks and long lines of people waiting.","human_score":2,"window":1}
+{"id":"s07","question":"What is a prime number?","answer":"A prime number is a whole number above one that only divides by one and itself.","human_score":5,"window":2}
+{"id":"s08","question":"What is a prime number?","answer":"A prime number is any odd number.","human_score":1,"window":2}
+{"id":"s09","question":"How does a seed grow?","answer":"With water and warmth the seed splits open, sends a root down and a shoot up.","human_score":4,"window":2}
+{"id":"s10","question":"How does a seed grow?","answer":"It grows.","human_score":1,"window":2}
+{"id":"s11","question":"What is inflation?","answer":"Inflation is a general rise in prices over time, so each unit of money buys less.","human_score":5,"window":2}
+{"id":"s12","question":"What is inflation?","answer":"Inflation is when a balloon gets bigger, and prices are like balloons in some ways.","human_score":2,"window":2}

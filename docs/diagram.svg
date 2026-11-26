@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 672" width="1200" height="672" role="img" aria-labelledby="t d" font-family="'Benton Sans','BentonSans','Public Sans','Helvetica Neue',Arial,sans-serif">
+  <title id="t">judge-the-judge: how a probe run works</title>
+  <desc id="d">Process diagram: the probes first run on a simulated judge with planted biases and a bench check confirms they find them, then the same probes run on your own judge, with your human labels feeding the agreement and drift probes, and a report shows intervals and unscored counts.</desc>
+  <defs>
+    <marker id="dg-navy" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="10" refX="13" refY="5" orient="auto"><polygon points="0 0, 14 5, 0 10" fill="#0A2942"/></marker>
+    <marker id="dg-copper" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="10" refX="13" refY="5" orient="auto"><polygon points="0 0, 14 5, 0 10" fill="#A8481B"/></marker>
+    <marker id="dg-slate" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="10" refX="13" refY="5" orient="auto"><polygon points="0 0, 14 5, 0 10" fill="#77859A"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="672" fill="#F5F7FA"/>
+
+  <!-- heading and row captions -->
+  <text x="40" y="52" fill="#0A2942" font-size="28" font-weight="700">Test the judge before you trust its scores</text>
+  <text x="40" y="100" fill="#4C5A6B" font-size="16" font-weight="700" letter-spacing="1.9">1  CHECK THE PROBES ON A PLANTED BIAS</text>
+  <line x1="40" y1="264" x2="1160" y2="264" stroke="#D5DCE5" stroke-width="1"/>
+  <text x="40" y="292" fill="#4C5A6B" font-size="16" font-weight="700" letter-spacing="1.9">2  RUN THE SAME PROBES ON YOUR JUDGE</text>
+
+  <!-- connectors (drawn before boxes) -->
+  <line x1="320" y1="180" x2="412" y2="180" stroke="#0A2942" stroke-width="2" marker-end="url(#dg-navy)"/>
+  <line x1="772" y1="180" x2="864" y2="180" stroke="#0A2942" stroke-width="2" marker-end="url(#dg-navy)"/>
+  <line x1="320" y1="372" x2="412" y2="372" stroke="#A8481B" stroke-width="2.5" marker-end="url(#dg-copper)"/>
+  <line x1="772" y1="372" x2="864" y2="372" stroke="#A8481B" stroke-width="2.5" marker-end="url(#dg-copper)"/>
+  <line x1="592" y1="500" x2="592" y2="436" stroke="#77859A" stroke-width="2" marker-end="url(#dg-slate)"/>
+
+  <!-- connector label mask and text (open canvas) -->
+  <rect x="604" y="452" width="196" height="28" rx="4" fill="#F5F7FA"/>
+  <text x="612" y="472" fill="#4C5A6B" font-size="16">agreement and drift</text>
+
+  <!-- row 1 nodes -->
+  <rect x="40" y="116" width="280" height="128" rx="8" fill="#FFFFFF" stroke="#0A2942" stroke-width="1.5"/>
+  <text x="180" y="160" fill="#0A2942" font-size="22" font-weight="700" text-anchor="middle">SimulatedJudge</text>
+  <text x="180" y="186" fill="#4C5A6B" font-size="16" text-anchor="middle">Planted biases, known size</text>
+  <text x="180" y="214" fill="#4C5A6B" font-size="16" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">judges.py</text>
+
+  <rect x="412" y="116" width="360" height="128" rx="8" fill="#FFFFFF" stroke="#0A2942" stroke-width="1.5"/>
+  <text x="592" y="152" fill="#0A2942" font-size="22" font-weight="700" text-anchor="middle">Probes</text>
+  <text x="592" y="178" fill="#4C5A6B" font-size="16" text-anchor="middle">Position, verbosity, consistency,</text>
+  <text x="592" y="200" fill="#4C5A6B" font-size="16" text-anchor="middle">agreement and drift</text>
+  <text x="592" y="228" fill="#4C5A6B" font-size="16" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">probes.py, agreement.py</text>
+
+  <rect x="864" y="116" width="296" height="128" rx="8" fill="#FFFFFF" stroke="#0A2942" stroke-width="1.5"/>
+  <text x="1012" y="152" fill="#0A2942" font-size="22" font-weight="700" text-anchor="middle">Bench check</text>
+  <text x="1012" y="178" fill="#4C5A6B" font-size="16" text-anchor="middle">Does each interval hold</text>
+  <text x="1012" y="200" fill="#4C5A6B" font-size="16" text-anchor="middle">the planted value?</text>
+  <text x="1012" y="228" fill="#4C5A6B" font-size="16" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">bench/run_bench.py</text>
+
+  <!-- row 2 nodes -->
+  <rect x="40" y="308" width="280" height="128" rx="8" fill="#FFFFFF" stroke="#0A2942" stroke-width="1.5"/>
+  <text x="180" y="352" fill="#0A2942" font-size="22" font-weight="700" text-anchor="middle">Your judge</text>
+  <text x="180" y="378" fill="#4C5A6B" font-size="16" text-anchor="middle">Python function or command</text>
+  <text x="180" y="406" fill="#4C5A6B" font-size="16" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">adapters.py</text>
+
+  <rect x="412" y="308" width="360" height="128" rx="8" fill="#FFFFFF" stroke="#0A2942" stroke-width="1.5"/>
+  <text x="592" y="344" fill="#0A2942" font-size="22" font-weight="700" text-anchor="middle">Probes</text>
+  <text x="592" y="370" fill="#4C5A6B" font-size="16" text-anchor="middle">Position, verbosity, consistency,</text>
+  <text x="592" y="392" fill="#4C5A6B" font-size="16" text-anchor="middle">agreement and drift</text>
+  <text x="592" y="420" fill="#4C5A6B" font-size="16" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">probes.py, agreement.py</text>
+
+  <rect x="864" y="308" width="296" height="128" rx="8" fill="#FBEEE3" stroke="#A8481B" stroke-width="2.5"/>
+  <text x="1012" y="344" fill="#0A2942" font-size="22" font-weight="700" text-anchor="middle">Report</text>
+  <text x="1012" y="370" fill="#4C5A6B" font-size="16" text-anchor="middle">Intervals on every number</text>
+  <text x="1012" y="392" fill="#4C5A6B" font-size="16" text-anchor="middle">Unscored items are counted</text>
+  <text x="1012" y="420" fill="#4C5A6B" font-size="16" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">report.py</text>
+
+  <!-- human labels input -->
+  <rect x="412" y="500" width="360" height="80" rx="8" fill="#E6ECF3" stroke="#77859A" stroke-width="1.5"/>
+  <text x="592" y="534" fill="#0A2942" font-size="22" font-weight="700" text-anchor="middle">Human labels</text>
+  <text x="592" y="560" fill="#4C5A6B" font-size="16" text-anchor="middle">Your own labelled file</text>
+
+  <!-- legend strip -->
+  <line x1="40" y1="612" x2="1160" y2="612" stroke="#D5DCE5" stroke-width="1"/>
+  <line x1="40" y1="638" x2="80" y2="638" stroke="#A8481B" stroke-width="3"/>
+  <text x="92" y="644" fill="#4C5A6B" font-size="16">Your judge's path to the report</text>
+  <line x1="432" y1="638" x2="472" y2="638" stroke="#0A2942" stroke-width="3"/>
+  <text x="484" y="644" fill="#4C5A6B" font-size="16">Planted-bias check</text>
+  <line x1="704" y1="638" x2="744" y2="638" stroke="#77859A" stroke-width="3"/>
+  <text x="756" y="644" fill="#4C5A6B" font-size="16">Human labels you supply</text>
+</svg>
